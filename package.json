@@ -1,0 +1,25 @@
+{
+  "name": "printapp",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspaces --if-present",
+    "dev:api": "npm run dev -w @printapp/api",
+    "dev:web": "npm run dev -w @printapp/web",
+    "build": "npm run build --workspaces --if-present",
+    "start:api": "npm run start -w @printapp/api",
+    "start:web": "npm run start -w @printapp/web",
+    "configure": "powershell -ExecutionPolicy Bypass -File scripts/configure-printapp.ps1",
+    "dev:tunnel": "powershell -ExecutionPolicy Bypass -File scripts/dev-with-tunnel.ps1",
+    "db:generate": "npm run generate -w @printapp/db",
+    "db:migrate": "npm run migrate -w @printapp/db",
+    "db:push": "npm run push -w @printapp/db",
+    "db:seed": "npm run seed -w @printapp/db"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

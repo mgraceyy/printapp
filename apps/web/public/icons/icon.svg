@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="PrintApp">
+  <rect width="512" height="512" rx="96" fill="#0f172a"/>
+  <rect x="128" y="176" width="256" height="176" rx="24" fill="#1e293b" stroke="#94a3b8" stroke-width="12"/>
+  <rect x="168" y="96" width="176" height="96" rx="16" fill="#334155" stroke="#cbd5e1" stroke-width="12"/>
+  <rect x="176" y="248" width="160" height="72" rx="12" fill="#f8fafc"/>
+  <circle cx="352" cy="320" r="16" fill="#38bdf8"/>
+  <rect x="192" y="360" width="128" height="56" rx="12" fill="#475569"/>
+</svg>

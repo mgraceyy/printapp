@@ -1,0 +1,7 @@
+apps/api/uploads
+node_modules
+.git
+.env
+*.md
+PrintApp.docx
+terminals

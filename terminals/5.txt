@@ -1,0 +1,23 @@
+---
+pid: 1616
+cwd: "C:\Users\Grace\Documents\grace\printapp"
+command: "Stop-Process -Id 11432 -Force -ErrorAction SilentlyContinue; Start-Sleep -Seconds 2; cd C:\\Users\\Grace\\Documents\\grace\\printapp; npm run dev:api"
+started_at: 2026-06-12T14:50:37.880Z
+running_for_ms: 269998   
+---
+
+> dev:api
+> npm run dev -w @printapp/api
+
+
+> @printapp/api@0.0.1 dev
+> tsx watch src/index.ts
+
+PrintApp API listening on http://localhost:4000
+npm error Lifecycle script `dev` failed with error:
+npm error code 1
+npm error path C:\Users\Grace\Documents\grace\printapp\apps\api
+npm error workspace @printapp/api@0.0.1
+npm error location C:\Users\Grace\Documents\grace\printapp\apps\api
+npm error command failed
+npm error command C:\WINDOWS\system32\cmd.exe /d /s /c tsx watch src/index.ts

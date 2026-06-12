@@ -1,0 +1,19 @@
+---
+pid: 11288
+cwd: "C:\Users\Grace\Documents\grace\printapp"
+command: "vercel login"
+started_at: 2026-06-12T14:35:18.499Z
+running_for_ms: 1069999  
+---
+Vercel CLI 54.12.2 (Node.js 24.14.1)
+> 
+  Visit https://vercel.com/oauth/device?user_code=RKSM-PHLG
+
+Waiting for authentication...
+
+  Congratulations! You are now signed in.
+
+  To deploy something, run `vercel`.
+
+  💡 To deploy every commit automatically,
+  connect a Git Repository (vercel.link/git (https://vercel.link/git)).

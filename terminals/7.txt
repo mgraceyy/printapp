@@ -1,0 +1,8 @@
+---
+pid: 10176
+cwd: "C:\Users\Grace\Documents\grace\printapp"
+command: "Stop-Process -Id 6068 -Force -ErrorAction SilentlyContinue; Start-Sleep -Seconds 2; npx --yes localtunnel --port 4000"
+started_at: 2026-06-12T14:51:20.191Z
+running_for_ms: 229998   
+---
+your url is: https://icy-buttons-invite.loca.lt

@@ -1,0 +1,131 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum JobStatus {
+  PENDING
+  PRINTING
+  COMPLETED
+  CANCELLED
+  FAILED
+}
+
+enum PaymentStatus {
+  UNPAID
+  PARTIAL
+  PAID
+  REFUNDED
+}
+
+enum ColorMode {
+  BW
+  COLOR
+}
+
+enum PaperSize {
+  A4
+  LETTER
+  PHOTO_4R
+  PHOTO_5R
+  PHOTO_A4
+}
+
+enum PaymentMethod {
+  CASH
+  GCASH
+  MAYA
+  BANK_TRANSFER
+  OTHER
+}
+
+model Customer {
+  id           String   @id @default(uuid()) @db.Uuid
+  facebookPsid String?  @unique @map("facebook_psid") @db.VarChar(64)
+  name         String   @db.VarChar(255)
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+  jobs         Job[]
+
+  @@map("customers")
+}
+
+model Job {
+  id            String        @id @default(uuid()) @db.Uuid
+  customerId    String        @map("customer_id") @db.Uuid
+  filename      String        @db.VarChar(512)
+  fileType      String        @map("file_type") @db.VarChar(32)
+  storagePath   String        @map("storage_path")
+  status        JobStatus     @default(PENDING)
+  pageCount     Int           @default(1) @map("page_count")
+  copies        Int           @default(1)
+  colorMode     ColorMode     @default(BW) @map("color_mode")
+  paperSize     PaperSize     @default(A4) @map("paper_size")
+  subtotal      Decimal       @default(0) @db.Decimal(10, 2)
+  discount      Decimal       @default(0) @db.Decimal(10, 2)
+  totalAmount   Decimal       @default(0) @map("total_amount") @db.Decimal(10, 2)
+  amountPaid    Decimal       @default(0) @map("amount_paid") @db.Decimal(10, 2)
+  balance       Decimal       @default(0) @db.Decimal(10, 2)
+  paymentStatus PaymentStatus @default(UNPAID) @map("payment_status")
+  overrideReason String?      @map("override_reason")
+  operatorNotes String?       @map("operator_notes")
+  printerUsed     String?   @map("printer_used") @db.VarChar(255)
+  printnodeJobId  String?   @map("printnode_job_id") @db.VarChar(64)
+  printedAt       DateTime? @map("printed_at")
+  createdAt     DateTime      @default(now()) @map("created_at")
+  updatedAt     DateTime      @updatedAt @map("updated_at")
+  customer      Customer      @relation(fields: [customerId], references: [id])
+  payments      Payment[]
+
+  @@index([status])
+  @@index([createdAt])
+  @@map("jobs")
+}
+
+model Payment {
+  id              String        @id @default(uuid()) @db.Uuid
+  jobId           String        @map("job_id") @db.Uuid
+  amount          Decimal       @db.Decimal(10, 2)
+  method          PaymentMethod
+  referenceNumber String?       @map("reference_number") @db.VarChar(128)
+  notes           String?
+  receivedAt      DateTime      @default(now()) @map("received_at")
+  job             Job           @relation(fields: [jobId], references: [id], onDelete: Cascade)
+
+  @@index([jobId])
+  @@map("payments")
+}
+
+model PricingSettings {
+  id           String   @id @default(uuid()) @db.Uuid
+  bwPerPage    Decimal  @default(2) @map("bw_per_page") @db.Decimal(10, 2)
+  colorPerPage Decimal  @default(10) @map("color_per_page") @db.Decimal(10, 2)
+  photo4r      Decimal  @default(15) @map("photo_4r") @db.Decimal(10, 2)
+  photo5r      Decimal  @default(25) @map("photo_5r") @db.Decimal(10, 2)
+  photoA4      Decimal  @default(50) @map("photo_a4") @db.Decimal(10, 2)
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  @@map("pricing_settings")
+}
+
+model Printer {
+  id                 String   @id @default(uuid()) @db.Uuid
+  printnodePrinterId String   @unique @map("printnode_printer_id") @db.VarChar(64)
+  printerName        String   @map("printer_name") @db.VarChar(255)
+  isDefault          Boolean  @default(false) @map("is_default")
+  createdAt          DateTime @default(now()) @map("created_at")
+
+  @@map("printers")
+}
+
+model AppSettings {
+  id                         String  @id @default(uuid()) @db.Uuid
+  requirePaymentBeforePrint  Boolean @default(true) @map("require_payment_before_print")
+  updatedAt                  DateTime @updatedAt @map("updated_at")
+
+  @@map("app_settings")
+}

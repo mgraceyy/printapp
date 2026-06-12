@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: printapp-postgres
+    restart: unless-stopped
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: printapp
+      POSTGRES_PASSWORD: printapp
+      POSTGRES_DB: printapp
+    volumes:
+      - printapp_pg_data:/var/lib/postgresql/data
+
+volumes:
+  printapp_pg_data:

@@ -1,0 +1,18 @@
+---
+pid: 11432
+cwd: "C:\Users\Grace\Documents\grace\printapp"
+command: "cd C:\\Users\\Grace\\Documents\\grace\\printapp; npm run dev:api"
+started_at: 2026-06-12T14:50:20.505Z
+running_for_ms: 290002   
+---
+
+> dev:api
+> npm run dev -w @printapp/api
+
+
+> @printapp/api@0.0.1 dev
+> tsx watch src/index.ts
+
+PrintApp API listening on http://localhost:4000
+7:50:31 AM [tsx] unlink in ./..\..\node_modules\.prisma\client\default.js Rerunning...
+PrintApp API listening on http://localhost:4000

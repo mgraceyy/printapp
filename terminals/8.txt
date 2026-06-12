@@ -1,0 +1,8 @@
+---
+pid: 11144
+cwd: "C:\Users\Grace\Documents\grace\printapp"
+command: "npx --yes localtunnel --port 4000"
+started_at: 2026-06-12T14:52:49.934Z
+running_for_ms: 139999   
+---
+your url is: https://new-pianos-greet.loca.lt

@@ -1,0 +1,21 @@
+---
+pid: 8524
+cwd: "C:\Users\Grace\Documents\grace\printapp"
+command: "cd C:\\Users\\Grace\\Documents\\grace\\printapp; npm run dev:api"
+started_at: 2026-06-12T14:51:06.309Z
+running_for_ms: 239992   
+---
+
+> dev:api
+> npm run dev -w @printapp/api
+
+
+> @printapp/api@0.0.1 dev
+> tsx watch src/index.ts
+
+PrintApp API listening on http://localhost:4000
+GET /health 200 3.409 ms - 40
+GET /health 200 0.350 ms - 40
+GET /health 200 0.384 ms - 40
+GET /health 200 0.204 ms - 40
+GET /health 200 0.271 ms - 40

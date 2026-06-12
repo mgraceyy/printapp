@@ -1,0 +1,8 @@
+---
+pid: 6068
+cwd: "C:\Users\Grace\Documents\grace\printapp"
+command: "npx --yes localtunnel --port 4000"
+started_at: 2026-06-12T14:47:57.585Z
+running_for_ms: 429998   
+---
+your url is: https://tall-tigers-cross.loca.lt
