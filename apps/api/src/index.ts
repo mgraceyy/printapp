@@ -10,8 +10,8 @@ import jobsRouter from "./routes/jobs";
 import paymentsRouter from "./routes/payments";
 import printRouter from "./routes/print";
 import printersRouter from "./routes/printers";
+import publicRouter from "./routes/public";
 import settingsRouter from "./routes/settings";
-import messengerWebhookRouter from "./routes/webhooks/messenger";
 
 assertRuntimeConfig();
 
@@ -42,7 +42,10 @@ app.get("/health", (_req, res) => {
   res.json({ status: "ok", service: "printapp-api" });
 });
 
-app.use("/webhooks/messenger", messengerWebhookRouter);
+// Public routes — no auth required (customer file upload)
+app.use("/api", publicRouter);
+
+// Protected routes — dashboard token required when configured
 app.use("/api", optionalDashboardAuth);
 app.use("/api/dashboard", dashboardRouter);
 app.use("/api/jobs", jobsRouter);

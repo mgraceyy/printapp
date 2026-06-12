@@ -21,23 +21,20 @@ export function AppSettingsPanel() {
   const enabled = settingsQuery.data?.requirePaymentBeforePrint ?? true;
 
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-      <h2 className="text-lg font-semibold text-slate-900">Print rules</h2>
-      <label className="mt-4 flex items-start gap-3 text-sm text-slate-700">
+    <div className="rounded-2xl border border-zinc-800 bg-zinc-900 p-5">
+      <h2 className="text-lg font-semibold text-white">Print rules</h2>
+      <label className="mt-4 flex items-start gap-3 text-sm text-zinc-300">
         <input
           type="checkbox"
-          className="mt-1"
+          className="mt-1 accent-violet-500"
           checked={enabled}
           disabled={settingsQuery.isLoading || mutation.isPending}
           onChange={(event) => mutation.mutate(event.target.checked)}
         />
         <span>
-          <span className="font-medium text-slate-900">
-            Require payment before print
-          </span>
-          <span className="mt-1 block text-slate-500">
-            When enabled, jobs must be fully paid before printing unless the
-            operator overrides it in the print dialog.
+          <span className="font-medium text-white">Require payment before print</span>
+          <span className="mt-1 block text-zinc-500">
+            Jobs must be fully paid before printing unless the operator overrides it.
           </span>
         </span>
       </label>

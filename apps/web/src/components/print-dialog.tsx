@@ -48,7 +48,7 @@ export function PrintDialog({ job, open, onClose }: PrintDialogProps) {
   useEffect(() => {
     const printers = printersQuery.data ?? [];
     if (!printerId && printers.length > 0) {
-      const defaultPrinter = printers.find((printer) => printer.isDefault) ?? printers[0];
+      const defaultPrinter = printers.find((p) => p.isDefault) ?? printers[0];
       setPrinterId(defaultPrinter.id);
     }
   }, [printersQuery.data, printerId]);
@@ -77,13 +77,8 @@ export function PrintDialog({ job, open, onClose }: PrintDialogProps) {
         return;
       }
 
-      if (result.message) {
-        setSuccess(result.message);
-      }
-
-      if (result.job.status === "FAILED") {
-        setError(result.message ?? "Print failed.");
-      }
+      if (result.message) setSuccess(result.message);
+      if (result.job.status === "FAILED") setError(result.message ?? "Print failed.");
     },
     onError: (mutationError: Error) => {
       setError(mutationError.message);
@@ -92,43 +87,45 @@ export function PrintDialog({ job, open, onClose }: PrintDialogProps) {
 
   if (!open) return null;
 
+  const selectClass =
+    "w-full rounded-xl border border-zinc-700 bg-zinc-800 px-3 py-2 text-white outline-none ring-violet-500 focus:ring-2 text-sm";
+
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
       <div
         role="dialog"
         aria-modal="true"
-        className="w-full max-w-lg rounded-2xl bg-white p-6 shadow-xl"
+        className="w-full max-w-lg rounded-2xl border border-zinc-700 bg-zinc-900 p-6 shadow-2xl"
       >
         <div className="flex items-start justify-between gap-3">
           <div>
-            <h2 className="text-lg font-semibold text-slate-900">Print job</h2>
-            <p className="mt-1 text-sm text-slate-500">{job.filename}</p>
+            <h2 className="text-lg font-semibold text-white">Print job</h2>
+            <p className="mt-1 text-sm text-zinc-500">{job.filename}</p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg px-2 py-1 text-slate-500 hover:bg-slate-100"
+            className="rounded-lg px-2 py-1 text-zinc-500 transition hover:bg-zinc-800 hover:text-white"
           >
             ✕
           </button>
         </div>
 
         <div className="mt-4 flex items-center gap-2 text-sm">
-          <span className="text-slate-500">Payment:</span>
+          <span className="text-zinc-500">Payment:</span>
           <span
             className={`rounded-full px-2.5 py-1 text-xs font-medium ${statusBadgeClass(job.paymentStatus)}`}
           >
             {formatStatus(job.paymentStatus)}
           </span>
           {job.balance > 0 ? (
-            <span className="text-slate-500">· Balance {formatPhp(job.balance)}</span>
+            <span className="text-zinc-500">· Balance {formatPhp(job.balance)}</span>
           ) : null}
         </div>
 
         {paymentBlocked ? (
-          <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
-            Payment is required before printing. Record a payment or enable override
-            below.
+          <div className="mt-4 rounded-xl border border-amber-500/20 bg-amber-500/10 px-4 py-3 text-sm text-amber-400">
+            Payment required before printing. Record a payment or enable override below.
           </div>
         ) : null}
 
@@ -144,9 +141,9 @@ export function PrintDialog({ job, open, onClose }: PrintDialogProps) {
           }}
         >
           <label className="grid gap-1.5 text-sm">
-            <span className="font-medium text-slate-700">Printer</span>
+            <span className="font-medium text-zinc-400">Printer</span>
             <select
-              className="rounded-xl border border-slate-300 px-3 py-2 outline-none ring-blue-500 focus:ring-2"
+              className={selectClass}
               value={printerId}
               onChange={(event) => setPrinterId(event.target.value)}
               disabled={printersQuery.isLoading || (printersQuery.data?.length ?? 0) === 0}
@@ -159,7 +156,7 @@ export function PrintDialog({ job, open, onClose }: PrintDialogProps) {
               ))}
             </select>
             {(printersQuery.data?.length ?? 0) === 0 ? (
-              <span className="text-xs text-slate-500">
+              <span className="text-xs text-zinc-500">
                 No printers found. Install PrintNode on your print PC first.
               </span>
             ) : null}
@@ -167,19 +164,19 @@ export function PrintDialog({ job, open, onClose }: PrintDialogProps) {
 
           <div className="grid gap-4 sm:grid-cols-3">
             <label className="grid gap-1.5 text-sm">
-              <span className="font-medium text-slate-700">Copies</span>
+              <span className="font-medium text-zinc-400">Copies</span>
               <input
                 type="number"
                 min="1"
-                className="rounded-xl border border-slate-300 px-3 py-2 outline-none ring-blue-500 focus:ring-2"
+                className={selectClass}
                 value={copies}
                 onChange={(event) => setCopies(event.target.value)}
               />
             </label>
             <label className="grid gap-1.5 text-sm">
-              <span className="font-medium text-slate-700">Color</span>
+              <span className="font-medium text-zinc-400">Color</span>
               <select
-                className="rounded-xl border border-slate-300 px-3 py-2 outline-none ring-blue-500 focus:ring-2"
+                className={selectClass}
                 value={colorMode}
                 onChange={(event) => setColorMode(event.target.value as ColorMode)}
               >
@@ -188,9 +185,9 @@ export function PrintDialog({ job, open, onClose }: PrintDialogProps) {
               </select>
             </label>
             <label className="grid gap-1.5 text-sm">
-              <span className="font-medium text-slate-700">Paper</span>
+              <span className="font-medium text-zinc-400">Paper</span>
               <select
-                className="rounded-xl border border-slate-300 px-3 py-2 outline-none ring-blue-500 focus:ring-2"
+                className={selectClass}
                 value={paperSize}
                 onChange={(event) => setPaperSize(event.target.value as PaperSize)}
               >
@@ -204,9 +201,10 @@ export function PrintDialog({ job, open, onClose }: PrintDialogProps) {
           </div>
 
           {requirePayment && job.paymentStatus !== "PAID" ? (
-            <label className="flex items-center gap-2 text-sm text-slate-700">
+            <label className="flex items-center gap-2 text-sm text-zinc-300">
               <input
                 type="checkbox"
+                className="accent-violet-500"
                 checked={overridePayment}
                 onChange={(event) => setOverridePayment(event.target.checked)}
               />
@@ -214,21 +212,21 @@ export function PrintDialog({ job, open, onClose }: PrintDialogProps) {
             </label>
           ) : null}
 
-          {success ? <p className="text-sm text-emerald-700">{success}</p> : null}
-          {error ? <p className="text-sm text-rose-600">{error}</p> : null}
+          {success ? <p className="text-sm text-emerald-400">{success}</p> : null}
+          {error ? <p className="text-sm text-rose-400">{error}</p> : null}
 
           <div className="flex gap-3 pt-2">
             <button
               type="submit"
               disabled={mutation.isPending || paymentBlocked || !printerId}
-              className="rounded-xl bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800 disabled:opacity-60"
+              className="rounded-xl bg-violet-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-violet-500 disabled:opacity-60"
             >
               {mutation.isPending ? "Sending to printer..." : "Print"}
             </button>
             <button
               type="button"
               onClick={onClose}
-              className="rounded-xl border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+              className="rounded-xl border border-zinc-700 px-4 py-2 text-sm font-medium text-zinc-300 transition hover:bg-zinc-800"
             >
               Cancel
             </button>

@@ -1,28 +1,21 @@
 import { JobStatus } from "@printapp/db";
 import { Router } from "express";
-import multer from "multer";
 import { z } from "zod";
-import { MAX_FILE_SIZE_BYTES, getMimeTypeForJob, validateUploadedFile } from "../lib/file-validation";
+import { getMimeTypeForJob } from "../lib/file-validation";
 import {
   serializeJob,
   serializeJobDetail,
 } from "../lib/serializers";
-import { countPages } from "../services/page-count";
 import {
   createJob,
-  createJobFromUpload,
   deleteJob,
   getJobById,
   listJobs,
   updateJob,
 } from "../services/jobs";
-import { getFileAccessUrl, openFileStream, storeFile } from "../services/storage";
+import { getFileAccessUrl, openFileStream } from "../services/storage";
 
 const router = Router();
-const upload = multer({
-  storage: multer.memoryStorage(),
-  limits: { fileSize: MAX_FILE_SIZE_BYTES },
-});
 
 const createJobSchema = z.object({
   customerName: z.string().min(1),
@@ -69,41 +62,14 @@ router.get("/", async (req, res, next) => {
   }
 });
 
-router.post("/upload", upload.single("file"), async (req, res, next) => {
-  try {
-    const customerName =
-      typeof req.body.customerName === "string" ? req.body.customerName.trim() : "";
-
-    if (!customerName) {
-      return res.status(400).json({ error: "Customer name is required." });
-    }
-
-    const file = req.file;
-    if (!file) {
-      return res.status(400).json({ error: "A file is required." });
-    }
-
-    const { mimeType, fileType } = validateUploadedFile(file);
-    const pageCount = await countPages(file.buffer, fileType);
-    const stored = await storeFile(file.buffer, file.originalname, mimeType);
-
-    const job = await createJobFromUpload({
-      customerName,
-      filename: file.originalname,
-      fileType,
-      storagePath: stored.storagePath,
-      pageCount,
-    });
-
-    res.status(201).json(serializeJobDetail(job));
-  } catch (error) {
-    next(error);
-  }
-});
-
 router.get("/:id/file", async (req, res, next) => {
   try {
     const job = await getJobById(req.params.id);
+
+    if (job.storagePath === "client") {
+      return res.status(404).json({ error: "File is stored on the client device and is not accessible from the server." });
+    }
+
     const signedUrl = await getFileAccessUrl(job.storagePath);
 
     if (signedUrl) {

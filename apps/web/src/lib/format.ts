@@ -14,15 +14,15 @@ export function formatDate(value: string): string {
 }
 
 const statusStyles: Record<string, string> = {
-  PENDING: "bg-amber-100 text-amber-800",
-  PRINTING: "bg-indigo-100 text-indigo-800",
-  COMPLETED: "bg-emerald-100 text-emerald-800",
-  CANCELLED: "bg-slate-100 text-slate-700",
-  FAILED: "bg-rose-100 text-rose-800",
-  UNPAID: "bg-rose-100 text-rose-800",
-  PARTIAL: "bg-orange-100 text-orange-800",
-  PAID: "bg-emerald-100 text-emerald-800",
-  REFUNDED: "bg-slate-100 text-slate-700",
+  PENDING: "bg-amber-500/10 text-amber-400 border border-amber-500/20",
+  PRINTING: "bg-indigo-500/10 text-indigo-400 border border-indigo-500/20",
+  COMPLETED: "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20",
+  CANCELLED: "bg-zinc-500/10 text-zinc-400 border border-zinc-500/20",
+  FAILED: "bg-rose-500/10 text-rose-400 border border-rose-500/20",
+  UNPAID: "bg-rose-500/10 text-rose-400 border border-rose-500/20",
+  PARTIAL: "bg-orange-500/10 text-orange-400 border border-orange-500/20",
+  PAID: "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20",
+  REFUNDED: "bg-zinc-500/10 text-zinc-400 border border-zinc-500/20",
 };
 
 const paymentMethodLabels: Record<string, string> = {
@@ -38,7 +38,7 @@ export function formatPaymentMethod(method: string): string {
 }
 
 export function statusBadgeClass(status: string): string {
-  return statusStyles[status] ?? "bg-slate-100 text-slate-700";
+  return statusStyles[status] ?? "bg-zinc-500/10 text-zinc-400 border border-zinc-500/20";
 }
 
 export function formatStatus(status: string): string {

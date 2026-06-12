@@ -60,24 +60,27 @@ export function PaymentModal({ job, open, onClose }: PaymentModalProps) {
 
   if (!open) return null;
 
+  const inputClass =
+    "w-full rounded-xl border border-zinc-700 bg-zinc-800 px-3 py-2 text-white placeholder:text-zinc-500 outline-none ring-violet-500 focus:ring-2 text-sm";
+
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
       <div
         role="dialog"
         aria-modal="true"
-        className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl"
+        className="w-full max-w-md rounded-2xl border border-zinc-700 bg-zinc-900 p-6 shadow-2xl"
       >
         <div className="flex items-start justify-between gap-3">
           <div>
-            <h2 className="text-lg font-semibold text-slate-900">Record payment</h2>
-            <p className="mt-1 text-sm text-slate-500">
+            <h2 className="text-lg font-semibold text-white">Record payment</h2>
+            <p className="mt-1 text-sm text-zinc-500">
               Balance due: {formatPhp(job.balance)}
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg px-2 py-1 text-slate-500 hover:bg-slate-100"
+            className="rounded-lg px-2 py-1 text-zinc-500 transition hover:bg-zinc-800 hover:text-white"
           >
             ✕
           </button>
@@ -91,21 +94,21 @@ export function PaymentModal({ job, open, onClose }: PaymentModalProps) {
           }}
         >
           <label className="grid gap-1.5 text-sm">
-            <span className="font-medium text-slate-700">Amount (PHP)</span>
+            <span className="font-medium text-zinc-400">Amount (PHP)</span>
             <input
               type="number"
               min="0.01"
               step="0.01"
               required
-              className="rounded-xl border border-slate-300 px-3 py-2 outline-none ring-blue-500 focus:ring-2"
+              className={inputClass}
               value={amount}
               onChange={(event) => setAmount(event.target.value)}
             />
           </label>
           <label className="grid gap-1.5 text-sm">
-            <span className="font-medium text-slate-700">Method</span>
+            <span className="font-medium text-zinc-400">Method</span>
             <select
-              className="rounded-xl border border-slate-300 px-3 py-2 outline-none ring-blue-500 focus:ring-2"
+              className={inputClass}
               value={method}
               onChange={(event) => setMethod(event.target.value as PaymentMethod)}
             >
@@ -117,38 +120,38 @@ export function PaymentModal({ job, open, onClose }: PaymentModalProps) {
             </select>
           </label>
           <label className="grid gap-1.5 text-sm">
-            <span className="font-medium text-slate-700">Reference number</span>
+            <span className="font-medium text-zinc-400">Reference number</span>
             <input
-              className="rounded-xl border border-slate-300 px-3 py-2 outline-none ring-blue-500 focus:ring-2"
+              className={inputClass}
               placeholder="Optional for GCash, Maya, bank transfer"
               value={referenceNumber}
               onChange={(event) => setReferenceNumber(event.target.value)}
             />
           </label>
           <label className="grid gap-1.5 text-sm">
-            <span className="font-medium text-slate-700">Notes</span>
+            <span className="font-medium text-zinc-400">Notes</span>
             <textarea
               rows={2}
-              className="rounded-xl border border-slate-300 px-3 py-2 outline-none ring-blue-500 focus:ring-2"
+              className={inputClass}
               value={notes}
               onChange={(event) => setNotes(event.target.value)}
             />
           </label>
 
-          {error ? <p className="text-sm text-rose-600">{error}</p> : null}
+          {error ? <p className="text-sm text-rose-400">{error}</p> : null}
 
           <div className="flex gap-3 pt-2">
             <button
               type="submit"
               disabled={mutation.isPending}
-              className="rounded-xl bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800 disabled:opacity-60"
+              className="rounded-xl bg-violet-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-violet-500 disabled:opacity-60"
             >
               {mutation.isPending ? "Saving..." : "Record payment"}
             </button>
             <button
               type="button"
               onClick={onClose}
-              className="rounded-xl border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+              className="rounded-xl border border-zinc-700 px-4 py-2 text-sm font-medium text-zinc-300 transition hover:bg-zinc-800"
             >
               Cancel
             </button>

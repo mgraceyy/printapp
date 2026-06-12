@@ -14,7 +14,9 @@ function required(name: string, fallback?: string): string {
 
 export const config = {
   port: Number(process.env.PORT ?? 4000),
-  corsOrigin: process.env.CORS_ORIGIN ?? "http://localhost:3000",
+  corsOrigin: (process.env.CORS_ORIGIN ?? "http://localhost:3000")
+    .split(",")
+    .map((s) => s.trim()),
   dashboardAccessToken: process.env.DASHBOARD_ACCESS_TOKEN ?? "",
   requirePaymentBeforePrint:
     (process.env.REQUIRE_PAYMENT_BEFORE_PRINT ?? "true").toLowerCase() === "true",

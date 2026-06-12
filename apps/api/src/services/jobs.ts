@@ -251,6 +251,7 @@ export async function createJobFromUpload(input: {
   fileType: string;
   storagePath: string;
   pageCount: number;
+  colorMode?: "BW" | "COLOR";
 }) {
   return createJob({
     customerName: input.customerName,
@@ -258,6 +259,7 @@ export async function createJobFromUpload(input: {
     fileType: input.fileType,
     storagePath: input.storagePath,
     pageCount: input.pageCount,
+    colorMode: input.colorMode,
   });
 }
 

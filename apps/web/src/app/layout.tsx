@@ -47,7 +47,7 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-slate-100 font-sans text-slate-900">
+      <body className="min-h-full bg-zinc-950 font-sans text-white">
         <Providers>{children}</Providers>
         <PwaRegister />
       </body>

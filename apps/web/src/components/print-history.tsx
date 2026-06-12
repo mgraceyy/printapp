@@ -12,7 +12,7 @@ interface PrintHistoryProps {
 export function PrintHistory({ jobs, isLoading }: PrintHistoryProps) {
   if (isLoading) {
     return (
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 text-center text-sm text-slate-500 shadow-sm">
+      <div className="rounded-2xl border border-zinc-800 bg-zinc-900 p-6 text-center text-sm text-zinc-500">
         Loading print history...
       </div>
     );
@@ -20,18 +20,16 @@ export function PrintHistory({ jobs, isLoading }: PrintHistoryProps) {
 
   if (jobs.length === 0) {
     return (
-      <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center shadow-sm">
-        <p className="font-medium text-slate-700">No completed jobs yet</p>
-        <p className="mt-2 text-sm text-slate-500">
-          Finished print jobs will appear here.
-        </p>
+      <div className="rounded-2xl border border-dashed border-zinc-700 p-8 text-center">
+        <p className="font-medium text-zinc-400">No completed jobs yet</p>
+        <p className="mt-2 text-sm text-zinc-600">Finished print jobs will appear here.</p>
       </div>
     );
   }
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-      <ul className="divide-y divide-slate-100">
+    <div className="overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900">
+      <ul className="divide-y divide-zinc-800">
         {jobs.map((job) => (
           <li
             key={job.id}
@@ -40,11 +38,11 @@ export function PrintHistory({ jobs, isLoading }: PrintHistoryProps) {
             <div>
               <Link
                 href={`/jobs/${job.id}`}
-                className="font-medium text-slate-900 transition hover:text-blue-700"
+                className="font-medium text-white transition hover:text-violet-400"
               >
                 {job.customer.name}
               </Link>
-              <p className="text-sm text-slate-500">{job.filename}</p>
+              <p className="text-sm text-zinc-500">{job.filename}</p>
             </div>
             <div className="flex flex-wrap items-center gap-3 text-sm">
               <span
@@ -52,10 +50,8 @@ export function PrintHistory({ jobs, isLoading }: PrintHistoryProps) {
               >
                 {formatStatus(job.status)}
               </span>
-              <span className="font-medium text-slate-900">
-                {formatPhp(job.totalAmount)}
-              </span>
-              <span className="text-slate-500">
+              <span className="font-medium text-white">{formatPhp(job.totalAmount)}</span>
+              <span className="text-zinc-500">
                 {job.printedAt ? formatDate(job.printedAt) : formatDate(job.updatedAt)}
               </span>
             </div>

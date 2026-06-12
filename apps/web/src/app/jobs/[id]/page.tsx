@@ -41,13 +41,13 @@ function JobDetailContent() {
       backHref="/"
     >
       {jobQuery.isLoading ? (
-        <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center text-slate-500 shadow-sm">
+        <div className="rounded-2xl border border-zinc-800 bg-zinc-900 p-8 text-center text-zinc-500">
           Loading job...
         </div>
       ) : null}
 
       {jobQuery.error ? (
-        <div className="rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
+        <div className="rounded-2xl border border-rose-500/20 bg-rose-500/10 px-4 py-3 text-sm text-rose-400">
           {(jobQuery.error as Error).message}
         </div>
       ) : null}
@@ -64,7 +64,7 @@ function JobDetailFallback() {
       subtitle="Review and manage a print job."
       backHref="/"
     >
-      <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center text-slate-500 shadow-sm">
+      <div className="rounded-2xl border border-zinc-800 bg-zinc-900 p-8 text-center text-zinc-500">
         Loading job...
       </div>
     </AppShell>
